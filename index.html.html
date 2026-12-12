@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trending Background Audios</title>
+<meta name="claude:search" content="A mobile page of trending background audios for Instagram Reels by Social Dhiraj, sorted into 8 creator categories such as doctor, travel, funny, motivational, real estate, storytelling, educational and podcast. Tap a song card to open its Instagram audio or YouTube link. It looks like a dark Gen-Z music app with glowing gradient cover art, category chips and a search box.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0713;--card:#160f24;--ink:#f6f0ff;--muted:#a99cc2;--line:#2a1f3f;--acc:#c6ff3d;--pink:#ff4fa3;--vio:#8a5cff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;padding:calc(env(safe-area-inset-top) + 40px) 20px 34px;text-align:center;isolation:isolate}
+.blob{position:absolute;border-radius:50%;filter:blur(50px);opacity:.75;z-index:-1;animation:float 9s ease-in-out infinite alternate}
+.b1{width:260px;height:260px;background:var(--vio);top:-80px;left:-60px}
+.b2{width:220px;height:220px;background:var(--pink);top:30px;right:-70px;animation-delay:-3s}
+.b3{width:180px;height:180px;background:#00d1ff;bottom:-90px;left:35%;opacity:.45;animation-delay:-6s}
+@keyframes float{to{transform:translate(30px,25px) scale(1.15)}}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(10px);padding:6px 14px;border-radius:99px;font-size:13px;font-weight:500}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.3}}
+h1{font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(34px,10vw,52px);line-height:1.02;margin:18px 0 10px;letter-spacing:-.02em}
+h1 span{display:block;background:linear-gradient(90deg,var(--acc),#5effc8,#7fd6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.by{margin:0;color:var(--muted);font-size:17px}
+.by b{color:var(--ink);font-weight:600}
+.follow{display:inline-flex;align-items:center;gap:10px;margin-top:20px;background:var(--acc);color:#0b0713;font-weight:600;text-decoration:none;padding:13px 22px;border-radius:99px;min-height:48px;box-shadow:0 8px 30px rgba(198,255,61,.35);transition:transform .15s}
+.follow:active{transform:scale(.96)}
+.follow svg{width:20px;height:20px}
+.stats{display:flex;justify-content:center;gap:22px;margin-top:22px;font-size:13px;color:var(--muted)}
+.stats b{display:block;font-family:Unbounded,sans-serif;font-size:22px;color:var(--ink)}
+</style>
+<header class="hero">
+  <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+  <div class="badge"><i class="dot"></i>Updated for your next Reel</div>
+  <h1>Trending<span>Background Audios</span></h1>
+  <p class="by">By <b>Social Dhiraj</b></p>
+  <a class="follow" href="https://www.instagram.com/socialdhiraj/" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+    Follow @SocialDhiraj
+  </a>
+  <div class="stats"><div><b id="nSongs">0</b>audios</div><div><b id="nCats">0</b>niches</div><div><b>Free</b>to use</div></div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:rgba(11,7,19,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:10px 0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;text-decoration:none;font-size:14px;font-weight:500;padding:9px 15px;border-radius:99px;border:1px solid var(--line);background:var(--card);white-space:nowrap;min-height:40px;display:flex;align-items:center}
+.chips a.on{background:var(--ink);color:#0b0713;border-color:var(--ink)}
+.search{display:flex;align-items:center;gap:10px;margin:16px 16px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 16px}
+.search svg{width:20px;height:20px;flex:none;color:var(--muted)}
+.search input{flex:1;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;padding:14px 0;outline:none}
+.search:focus-within{border-color:var(--acc)}
+</style>
+<nav class="bar"><div class="chips" id="chips"></div></nav>
+<label class="search">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  <input id="q" type="search" placeholder="Search a song…" aria-label="Search songs">
+</label>
+
+<style>
+main{max-width:1100px;margin:0 auto;padding:8px 16px 30px}
+section{padding-top:26px}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sh .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none}
+.sh .ic svg{width:22px;height:22px}
+h2{font-family:Unbounded,sans-serif;font-size:20px;line-height:1.1;margin:0}
+.sh p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.song{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:8px;transition:transform .15s,border-color .15s}
+.song:active{transform:scale(.96)}
+.song:hover,.song:focus-visible{border-color:var(--acc);outline:none}
+.cover{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden}
+.cover svg.art{width:100%;height:100%;display:block}
+.play{position:absolute;right:8px;bottom:8px;width:38px;height:38px;border-radius:50%;background:var(--acc);display:grid;place-items:center;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+.play svg{width:15px;height:15px;fill:#0b0713;margin-left:2px}
+.src{position:absolute;left:8px;top:8px;font-size:11px;font-weight:600;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);padding:3px 9px;border-radius:99px}
+.num{position:absolute;right:10px;top:6px;font-family:Unbounded,sans-serif;font-size:13px;opacity:.75}
+.song .t{font-weight:600;font-size:15px;margin:9px 4px 2px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.song .s{font-size:12px;color:var(--muted);margin:0 4px 4px}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+</style>
+<main id="main"></main>
+<p class="empty" id="empty" hidden>No audio matches that search.</p>
+
+<style>
+footer{text-align:center;padding:30px 20px 46px;border-top:1px solid var(--line);margin-top:10px}
+footer h3{font-family:Unbounded,sans-serif;font-size:22px;margin:0 0 6px}
+footer p{color:var(--muted);margin:0 0 18px}
+</style>
+<footer>
+  <h3>Want more trending audios?</h3>
+  <p>New sounds for every niche, every week.</p>
+  <a class="follow" href="https://www.instagram.com/socialdhiraj/" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+    Follow @SocialDhiraj
+  </a>
+</footer>
+
+<script>
+{
+const ic = {
+  doc:'<path d="M12 4v16M4 12h16"/>',
+  travel:'<path d="M2 16l20-7-7 13-3-6-6-2z"/>',
+  fun:'<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2.5 4 2.5 4-2.5 4-2.5M9 9h.01M15 9h.01"/>',
+  moti:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  story:'<path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h6"/>',
+  edu:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+  pod:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>'
+};
+
+const cats = [
+  {id:"doctor", name:"Doctor", tag:"Calm, trustworthy, clinical", icon:"doc", c:["#00d1ff","#3a7bff"], songs:[
+    ["Blade Runner","https://www.instagram.com/reels/audio/411563972844521?bqrl=ZWJsbHM2ajl6cjFw"],
+    ["Still Friends","https://www.youtube.com/watch?v=VMFJwSR1MQQ&list=RDVMFJwSR1MQQ&start_radio=1"],
+    ["Runaway","https://www.instagram.com/reels/audio/290284018540936?knvt=NGUxbW0yY3Rtdzlo"],
+    ["The Winner Is","https://www.instagram.com/reels/audio/383640680154480?lqvp=MWJ6cXVzYmtuMG1obQ=="],
+    ["Echo Sax End","https://www.instagram.com/reels/audio/708643231257071?bqrl=ejlqNW5zd29sMW9w"]]},
+  {id:"travel", name:"Travel Creator", tag:"Wanderlust & cinematic drone shots", icon:"travel", c:["#ffb347","#ff5f6d"], songs:[
+    ["End of Beginning","https://www.instagram.com/reels/audio/1060399001262715?bqrl=MTFkbDJpZ2prbG5qZg=="],
+    ["I Walk This Earth All by Myself","https://www.instagram.com/reels/audio/3702878149778020?evlk=MXFhMTRoZHVweGV6bw=="],
+    ["Coastline","https://www.instagram.com/reels/audio/1279422738856608?bqrl=MTJlcDc5MW5laW9wMA=="],
+    ["Ends of the Earth","https://www.instagram.com/reels/audio/461686597605177?dmpr=OHhkcW93d3huOHcy"],
+    ["Into the Wind","https://www.instagram.com/reels/audio/2045382195769817?cnvx=MW01bGJ6cm5qMmZoMQ=="]]},
+  {id:"funny", name:"Funny Content", tag:"Chaos, comedy & fails", icon:"fun", c:["#ffe259","#ff8a00"], songs:[
+    ["Daxter","https://www.instagram.com/reels/audio/1849322109309180?avpt=MWpwNW42eHkwaXc1YQ=="],
+    ["Grass Skirt Chase","https://www.youtube.com/watch?v=ahkR0WR2PfU&list=RDahkR0WR2PfU&start_radio=1"],
+    ["Frolic","https://www.instagram.com/reels/audio/300539877191323?dmpr=M3Q2NnQyNnhhaDRi"],
+    ["Ending Theme","https://www.youtube.com/watch?v=waKumDkYrDY&list=RDwaKumDkYrDY&start_radio=1"],
+    ["Yakety Sax","https://www.instagram.com/reels/audio/638687516631363?cnvx=MTFxamtsa2docXFrNw=="]]},
+  {id:"motivation", name:"Motivational Creator", tag:"Grind, gym & glow-ups", icon:"moti", c:["#c6ff3d","#00b36b"], songs:[
+    ["Karen 1","https://www.instagram.com/reels/audio/464271214206678?bqrl=bWN6ZG1jMWFsZ2Nk"],
+    ["Feeling Blue","https://www.instagram.com/reels/audio/885892053175006?jplx=MWkxNnh1N2s4NjU2Yg=="],
+    ["Skyfall","https://www.instagram.com/reels/audio/459290957836815?lqvp=bmxyY3dqN2QxcnNz"],
+    ["Evergreen","https://www.instagram.com/reels/audio/193374545400363?cnvx=OTBybWszaWl4OWw4"],
+    ["Now or Never","https://www.instagram.com/reels/audio/1779380029349336?avpt=ZGxjdWl2ZWJmZjJm"]]},
+  {id:"realestate", name:"Real Estate", tag:"Luxury tours & listings", icon:"home", c:["#f7d794","#b8860b"], songs:[
+    ["Turn the Lights Off","https://www.instagram.com/reels/audio/1356236634516969?fqnt=MW83ZGNhNGJqaG50Yw=="],
+    ["I Believe to My Soul","https://www.instagram.com/reels/audio/180285742591723?dmpr=Ymhnc283MjR4dDQy"],
+    ["Strangers","https://www.instagram.com/reels/audio/840754364232883?cnvx=ZGcwODFja3B3NXpr"],
+    ["Flowers in a Hurricane","https://www.instagram.com/reels/audio/1058774317195570?avpt=Nm5lZ2p2MWV5ZXFn"]]},
+  {id:"story", name:"Storytelling", tag:"Moody, emotional, cinematic", icon:"story", c:["#ff4fa3","#8a5cff"], songs:[
+    ["Dark Red","https://www.instagram.com/reels/audio/1286538368546861?jplx=NWtpOGw4NTM0Mjg3"],
+    ["Every Living Breathing Moment","https://www.instagram.com/reels/audio/1071656968137655?hvrq=MWw1ZmY2bndwN3g0NQ=="],
+    ["Wanderlust","https://www.instagram.com/reels/audio/1071656968137655?hvrq=MWw1ZmY2bndwN3g0NQ=="],
+    ["Oppenheimer","https://www.instagram.com/reels/audio/197707719917488?lqvp=MW9odzFqY3luZ3k0aw=="],
+    ["Vivaldi","https://www.instagram.com/reels/audio/1292686581400592?cnvx=bTZwbnFlYWl2bHRk"]]},
+  {id:"education", name:"Educational Reels", tag:"Facts, tips & breakdowns", icon:"edu", c:["#7fd6ff","#5effc8"], songs:[
+    ["Not Like Us","https://www.instagram.com/reels/audio/1182175136281886?gwpx=MWQyczJqNGF4OGZjMw=="],
+    ["Blade Runner 2049","https://www.instagram.com/reels/audio/411563972844521?fqnt=ZWJsbHM2ajl6cjFw"],
+    ["Back in Black","https://www.instagram.com/reels/audio/1947128962016382?hvrq=MWR4djlhZDZ6bHV4ZQ=="],
+    ["IGOR","https://www.instagram.com/reels/audio/2239540576360960?bqrl=ZWw0dGM1dDY5Z3lv"],
+    ["Dark Red","https://www.instagram.com/reels/audio/1286538368546861?knvt=NWtpOGw4NTM0Mjg3"]]},
+  {id:"podcast", name:"Podcast", tag:"Intros, clips & talking heads", icon:"pod", c:["#b48cff","#ff6ec7"], songs:[
+    ["Breathe","https://www.instagram.com/reels/audio/1425006107599348?knvt=dWFhajlkMG40Y3Zp"],
+    ["Up From Below","https://youtu.be/h2DDXB6eS0M?si=v-BoAJ6BgI-buc9l"]]}
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hash = s => { let h = 7; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
+const src = u => /youtu/.test(u) ? "YouTube" : "IG Audio";
+let uid = 0;
+
+/* Generated cover art — unique per song */
+function cover(title, c){
+  const h = hash(title), id = "g" + (uid++);
+  const style = h % 4, rot = h % 360;
+  const words = title.split(/\s+/);
+  const init = (words.length > 1 ? words[0][0] + words[1][0] : title.slice(0,2)).toUpperCase();
+  let deco = "";
+  if (style === 0) deco = `<circle cx="70" cy="34" r="30" fill="${c[1]}" opacity=".85"/><circle cx="28" cy="78" r="22" fill="#fff" opacity=".18"/>`;
+  else if (style === 1) deco = [0,1,2,3,4].map(i=>`<circle cx="50" cy="50" r="${12+i*9}" fill="none" stroke="#fff" stroke-opacity="${.35-i*.05}" stroke-width="1.4"/>`).join("") + `<circle cx="50" cy="50" r="8" fill="${c[1]}"/>`;
+  else if (style === 2) deco = [0,1,2,3,4,5,6].map(i=>`<rect x="${12+i*11}" y="${70-((h>>i)%40)}" width="7" height="${((h>>i)%40)+14}" rx="3.5" fill="#fff" opacity=".7"/>`).join("");
+  else deco = `<path d="M-10 70 Q 25 ${40+(h%30)} 55 65 T 110 55 V110 H-10Z" fill="${c[1]}" opacity=".8"/><circle cx="74" cy="28" r="10" fill="#fff" opacity=".9"/>`;
+  return `<svg class="art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="${id}" gradientTransform="rotate(${rot} .5 .5)"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="#1a0f2e"/></linearGradient></defs>
+    <rect width="100" height="100" fill="url(#${id})"/>${deco}
+    <text x="8" y="94" font-family="Unbounded,sans-serif" font-weight="900" font-size="22" fill="#fff" opacity=".92">${esc(init)}</text>
+  </svg>`;
+}
+
+const main = document.getElementById("main"), q = document.getElementById("q"), empty = document.getElementById("empty");
+document.getElementById("nSongs").textContent = cats.reduce((n,c)=>n+c.songs.length,0);
+document.getElementById("nCats").textContent = cats.length;
+document.getElementById("chips").innerHTML = `<a href="#top" class="on" data-id="">All</a>` + cats.map(c=>`<a href="#${c.id}" data-id="${c.id}">${esc(c.name)}</a>`).join("");
+
+const covers = {};
+cats.forEach(c => c.songs.forEach(s => covers[c.id + s[0]] = cover(s[0], c.c)));
+
+function render(){
+  const term = q.value.trim().toLowerCase();
+  let total = 0;
+  main.innerHTML = cats.map(c => {
+    const list = c.songs.filter(s => !term || s[0].toLowerCase().includes(term) || c.name.toLowerCase().includes(term));
+    total += list.length;
+    if (!list.length) return "";
+    return `<section id="${c.id}">
+      <div class="sh"><span class="ic" style="background:linear-gradient(135deg,${c.c[0]},${c.c[1]})"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0713" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ic[c.icon]}</svg></span>
+      <div><h2>${esc(c.name)}</h2><p>${esc(c.tag)} · ${c.songs.length} audios</p></div></div>
+      <div class="grid">${list.map(s => `<a class="song" href="${esc(s[1])}" target="_blank" rel="noopener">
+        <div class="cover">${covers[c.id + s[0]]}<span class="src">${src(s[1])}</span><span class="num">${String(c.songs.indexOf(s)+1).padStart(2,"0")}</span>
+        <span class="play"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span></div>
+        <div class="t">${esc(s[0])}</div><div class="s">Use this audio →</div></a>`).join("")}</div>
+    </section>`;
+  }).join("");
+  empty.hidden = total > 0;
+}
+q.addEventListener("input", render);
+render();
+
+const chips = [...document.querySelectorAll("#chips a")];
+chips.forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  const id = a.dataset.id;
+  const el = id ? document.getElementById(id) : document.body;
+  if (el) el.scrollIntoView({behavior:"smooth"});
+}));
+const spy = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting) return;
+  chips.forEach(a => a.classList.toggle("on", a.dataset.id === en.target.id));
+  const on = chips.find(a => a.dataset.id === en.target.id);
+  if (on) on.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
+}), {rootMargin:"-40% 0px -55% 0px"});
+new MutationObserver(()=>document.querySelectorAll("main section").forEach(s=>spy.observe(s))).observe(main,{childList:true});
+document.querySelectorAll("main section").forEach(s=>spy.observe(s));
+}
+</script>
+</body>
+</html>
